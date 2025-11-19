@@ -1,0 +1,41 @@
+% -------- Folding of a Signal --------
+l1 = length(x1);          % Length of input signal
+nx = 0:l1-1;              % Time index for signal
+
+subplot(4,4,7);
+plot(nx, x1);             % Plot original signal
+xlabel('nx');
+ylabel('amplitude');
+title('sinewave');
+
+y5 = fliplr(x1);          % Folded signal (reverse)
+nf = -fliplr(nx);         % Reverse time axis
+
+subplot(4,4,8);
+plot(nf, y5);             % Plot folded signal
+xlabel('nf');
+ylabel('amplitude');
+title('folding of signal');
+
+
+% -------- Shifting of a Signal --------
+t1 = 0:0.01:10;           % Time axis
+x3 = 8*sin(2*pi*2*t1);    % Sine wave of 2 Hz, amplitude 8
+
+subplot(4,4,9);
+plot(t1, x3);             % Original signal
+xlabel('time t1');
+ylabel('amplitude');
+title('sine wave');
+
+subplot(4,4,10);
+plot(t1 + 10, x3);        % Right shifting
+xlabel('t1 + 10');
+ylabel('amplitude');
+title('right shifted signal');
+
+subplot(4,4,11);
+plot(t1 - 10, x3);        % Left shifting
+xlabel('t1 - 10');
+ylabel('amplitude');
+title('left shifted signal');
